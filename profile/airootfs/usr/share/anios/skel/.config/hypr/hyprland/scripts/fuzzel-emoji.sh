@@ -3,7 +3,7 @@ set -euo pipefail
 
 MODE="${1:-type}"
 
-emoji="$(sed '1,/^### DATA ###$/d' "$0" | fuzzel --match-mode fzf --dmenu | cut -d ' ' -f 1 | tr -d '\n')"
+emoji="$(sed -e '1,/^### DATA ###$/d' -e '/^__ANIOS_EMOJI_DATA__$/d' "$0" | fuzzel --match-mode fzf --dmenu | cut -d ' ' -f 1 | tr -d '\n')"
 
 case "$MODE" in
     type)
@@ -22,6 +22,7 @@ case "$MODE" in
         ;;
 esac
 exit
+: <<'__ANIOS_EMOJI_DATA__'
 ### DATA ###
 😀 grinning face face smile happy joy :D grin
 😃 grinning face with big eyes face happy joy haha :D :) smile funny
@@ -1951,3 +1952,4 @@ AH↗️HA↘️HA↗️HA↘️ pekora arrows hahaha rabbit
 🛘 landslide rockfall disaster
 🪊 trombone instrument music
 🪎 treasure chest gold loot pirate
+__ANIOS_EMOJI_DATA__
