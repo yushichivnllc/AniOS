@@ -8,7 +8,6 @@ from PySide6.QtCore import (
     QByteArray,
     QModelIndex,
     Qt,
-    Signal,
     Slot,
 )
 

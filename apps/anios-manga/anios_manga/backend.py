@@ -15,7 +15,7 @@ from PySide6.QtCore import Property, QObject, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices
 
 from . import __version__
-from .downloader import download_chapter, downloaded_pages, read_meta
+from .downloader import download_chapter, downloaded_pages
 from .http import MangaError
 from .library import DEFAULT_CATEGORY, Library
 from .models import (
@@ -26,7 +26,7 @@ from .models import (
     PAGE_ROLES,
     DictListModel,
 )
-from .paths import chapter_dir, ensure_dirs
+from .paths import ensure_dirs
 from .settings import READER_MODES, THEMES, Settings
 from .sources import build_sources, source_labels
 from .sources.base import Chapter, Manga, status_label

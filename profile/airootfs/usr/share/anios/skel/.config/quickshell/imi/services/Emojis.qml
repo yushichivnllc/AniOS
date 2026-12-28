@@ -49,7 +49,10 @@ Singleton {
             console.warn("No data section found in emoji script file.")
             return
         }
-        const emojis = lines.slice(dataIndex + 1).filter(line => line.trim() !== "")
+        const emojis = lines.slice(dataIndex + 1).filter(line => {
+            const trimmed = line.trim()
+            return trimmed !== "" && trimmed !== "__ANIOS_EMOJI_DATA__"
+        })
         root.list = emojis.map(line => line.trim())
     }
 
